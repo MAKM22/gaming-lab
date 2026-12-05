@@ -70,7 +70,7 @@ versions and platforms; fixture checks use a tight numerical tolerance.
 version. An intentional calculation change requires reviewing and updating the
 golden fixture; the version alone does not guarantee historical replay results.
 
-## Proposed test manifests
+## Test manifests
 
 `manifest_schema.json` describes external test metadata, not replay inputs.
 Its `outcome` distinguishes successful replay from validation failure; a replay
@@ -80,11 +80,40 @@ Enhanced indeterminate expectations require one or more distinct proposed
 reason codes; legacy expectations have none. A negative balance remains a
 discrepancy, not an indeterminate outcome.
 
-Enhanced output, manifest execution, file-path resolution, case-ID uniqueness,
-and tolerance-based comparisons are not implemented by this schema. A future
-runner must validate and confine paths, enforce unique case IDs, finite numeric
-values and ordered intervals, compare codes exactly (as an unordered set), and
-apply the stated tolerances to floating-point results only. The schema alone
-cannot check those runtime conditions. Run `python -m unittest -v
-test_manifest_schema` with `jsonschema[format]` installed to check the schema
-contract; that does not test enhanced replay.
+Run `python run_manifest.py` to execute the bundled `manifest_suite.json`, or
+pass another suite index as the sole positional argument. This requires
+`jsonschema[format]`; missing dependencies or date-time validation are errors.
+The suite index is a nonempty JSON array of objects with a required `manifest`
+path and optional `golden` path. Each manifest follows `manifest_schema.json`.
+Golden files are supported only for successful legacy cases and compare the
+entire replay output. The bundled suite tests both original goldens, a negative
+balance, schema and runtime input failures, and three enhanced scenarios.
+
+All paths in the index and manifest are relative to the suite index directory,
+use forward slashes, and must resolve inside that directory, including through
+symlinks. `input_schema` must match the bundled `schema_v1.json`; include a copy
+in a separate suite directory. Case IDs must be unique in the suite. All JSON
+files reject duplicate keys and non-finite numbers. Tolerances must be finite
+and nonnegative, and balance intervals must have finite, ordered bounds. These
+runtime checks supplement rather than replace schema validation. As with other
+local-file tools, run only against a directory that is not being modified by
+an untrusted process during execution.
+
+The runner validates manifests and input schema before replay; its default v1
+replay also checks importer constraints. Expected validation failures pass only
+at the specified stage. Successful cases require exactly one observation. It
+compares classification and interval, and, when supplied, the complete golden
+output. Only floats use `math.isclose` with the manifest's relative and
+absolute tolerances; types, integer values, strings, array order, and object
+keys otherwise match exactly. In enhanced mode reason codes must be distinct
+and match as an exact unordered set.
+
+Enhanced output is not implemented. A valid enhanced case is explicitly
+reported as `SKIP`, not passed using legacy output; malformed inputs or
+expectations still fail. If `replay_observations.replay_enhanced(document)` is
+provided in the future, the runner uses it and requires the normal observation
+shape with `power.reason_codes`, checking all expected results. Each case prints
+`PASS`, `FAIL`, or `SKIP`; the process exits nonzero for failures or suite
+errors, and zero when all runnable cases pass, even if enhanced cases skip.
+The final counts make skips visible; consumers that require enhanced coverage
+must check for them. The runner does not implement enhanced replay itself.

@@ -1,0 +1,8 @@
+{
+  "case_id": "enhanced-missing-uncertainty",
+  "input_file": "manifests/input_missing.json",
+  "input_schema": "schema_v1.json",
+  "output_mode": "enhanced",
+  "expected": {"outcome": "replay", "classification": "INDETERMINATE", "balance_interval_w": null, "reason_codes": ["MISSING_UNCERTAINTY"]},
+  "comparison": {"relative_tolerance": 1e-12, "absolute_tolerance": 1e-12}
+}

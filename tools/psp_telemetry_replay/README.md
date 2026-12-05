@@ -19,6 +19,7 @@ python -m venv .venv
 .\.venv\Scripts\python.exe tools\psp_telemetry_replay\replay_observations.py tools\psp_telemetry_replay\mock_quantities_v1.json
 .\.venv\Scripts\python.exe -m unittest discover -s tools\psp_telemetry_replay -v
 .\.venv\Scripts\python.exe tools\psp_telemetry_replay\run_replay_regression.py
+.\.venv\Scripts\python.exe tools\psp_telemetry_replay\run_manifest.py
 ```
 
 On other platforms, use the virtual environment's `bin/python` in place of
@@ -53,7 +54,7 @@ manifest-schema tests, so it requires the test dependency.
 | `mock_observations_v1.json`, `fixture_output_legacy_v1.json` | Legacy power-percentage uncertainty input and its distinct golden output |
 | `mock_telemetry_v1.json` | Illustrative 12 V example translated into the existing v1 format |
 | `test_*.py`, `run_replay_regression.py` | Unit, CLI, schema, golden-output, and boundary regression checks |
-| `manifest_schema.json`, `test_manifest_schema.py` | Contract and schema-only tests for proposed external test metadata |
+| `manifest_schema.json`, `manifest_suite.json`, `manifests/`, `run_manifest.py` | Validated manifest cases and runner, including explicit enhanced-mode skips |
 | [replay_format.md](replay_format.md) | Detailed v1 behavior, numerical assumptions, and proposal limitations |
 
 The imported Python modules, schemas, and JSON fixtures retain the original v1
@@ -70,9 +71,8 @@ unaccounted power is not measured conversion loss, and a negative balance is a
 discrepancy, not evidence of a particular physical cause. No causal relationship
 between SYSCON results and power measurements is asserted.
 
-**Enhanced output and manifest execution are proposals, not implemented
-features.** The manifest schema describes a potential test contract only.
-There is no manifest CLI, enhanced output mode, reason-code emission, path
-confinement, case-ID uniqueness enforcement, or manifest-driven tolerance
-comparison. Passing its schema contract tests does not demonstrate those
-features.
+**Enhanced output and reason-code emission are not implemented.** The manifest
+runner explicitly reports enhanced cases as skipped after validating their
+inputs. A successful run with skips does not establish enhanced replay behavior.
+See [replay_format.md](replay_format.md#test-manifests) for the suite format,
+path restrictions, comparisons, and exit status.

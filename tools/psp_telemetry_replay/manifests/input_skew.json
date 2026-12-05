@@ -1,0 +1,12 @@
+{
+  "schema_version": 1, "provenance": "simulation", "session_id": "skew",
+  "observations": [{
+    "syscon": {"timestamp": "2026-05-16T12:00:00Z", "status": "success", "reported_length": 7, "data_hex": "FFFFFFFF", "service_support": "unknown"},
+    "power": {"workload": "illustrative", "boundary": "example",
+      "input_channel": {"timestamp": "2026-05-16T12:00:00Z", "voltage_v": 3.0, "current_a": 1.0, "uncertainty_pct": 1},
+      "rails": {"output": {"timestamp": "2026-05-16T12:00:01Z", "voltage_v": 1.0, "current_a": 1.0, "uncertainty_pct": 1}},
+      "max_channel_skew_seconds": 0.01, "uncertainty_type": "conservative_bound"},
+    "attestations": {"coverage_complete": true, "outputs_non_overlapping": true},
+    "max_association_skew_seconds": 0.01
+  }]
+}

@@ -1,0 +1,8 @@
+{
+  "case_id": "legacy-percentage",
+  "input_file": "mock_observations_v1.json",
+  "input_schema": "schema_v1.json",
+  "output_mode": "legacy",
+  "expected": {"outcome": "replay", "classification": "POSITIVE_UNACCOUNTED_POWER", "balance_interval_w": [1.77946, 1.97454]},
+  "comparison": {"relative_tolerance": 1e-12, "absolute_tolerance": 1e-12}
+}

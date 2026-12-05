@@ -1,0 +1,8 @@
+{
+  "case_id": "invalid-replay",
+  "input_file": "manifests/input_invalid_replay.json",
+  "input_schema": "schema_v1.json",
+  "output_mode": "legacy",
+  "expected": {"outcome": "validation_error", "error_stage": "replay"},
+  "comparison": {"relative_tolerance": 0, "absolute_tolerance": 0}
+}

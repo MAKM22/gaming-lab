@@ -1,0 +1,10 @@
+[
+  {"manifest": "manifests/legacy_percentage.json", "golden": "fixture_output_legacy_v1.json"},
+  {"manifest": "manifests/legacy_quantities.json", "golden": "fixture_output_v1.json"},
+  {"manifest": "manifests/legacy_negative.json"},
+  {"manifest": "manifests/invalid_schema.json"},
+  {"manifest": "manifests/invalid_replay.json"},
+  {"manifest": "manifests/enhanced_missing.json"},
+  {"manifest": "manifests/enhanced_skew.json"},
+  {"manifest": "manifests/enhanced_multiple.json"}
+]

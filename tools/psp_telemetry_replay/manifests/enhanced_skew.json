@@ -1,0 +1,8 @@
+{
+  "case_id": "enhanced-skew",
+  "input_file": "manifests/input_skew.json",
+  "input_schema": "schema_v1.json",
+  "output_mode": "enhanced",
+  "expected": {"outcome": "replay", "classification": "INDETERMINATE", "balance_interval_w": null, "reason_codes": ["SKEW_LIMIT_EXCEEDED"]},
+  "comparison": {"relative_tolerance": 1e-12, "absolute_tolerance": 1e-12}
+}

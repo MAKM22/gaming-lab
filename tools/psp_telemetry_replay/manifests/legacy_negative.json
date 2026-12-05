@@ -1,0 +1,8 @@
+{
+  "case_id": "legacy-negative",
+  "input_file": "manifests/input_negative.json",
+  "input_schema": "schema_v1.json",
+  "output_mode": "legacy",
+  "expected": {"outcome": "replay", "classification": "NEGATIVE_BALANCE_DISCREPANCY", "balance_interval_w": [-2.0, -2.0]},
+  "comparison": {"relative_tolerance": 1e-12, "absolute_tolerance": 1e-12}
+}
